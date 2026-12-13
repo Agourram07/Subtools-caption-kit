@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Caption Kit for Creators: Styles, Hooks, Safe Zones | SubTools</title>
+<meta name="description" content="A free interactive caption kit for creators: try 8 caption styles live on a phone preview, download ASS presets, build hooks, check safe zones for TikTok, Reels and Shorts. No account.">
+<link rel="canonical" href="https://subtools.me/kit">
+<link rel="icon" href="https://subtools.me/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://subtools.me/assets/logo-512.png">
+<meta name="theme-color" content="#0b0b0f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SubTools">
+<meta property="og:title" content="Free Caption Kit for Creators | SubTools">
+<meta property="og:description" content="Try caption styles live, download presets, build hooks and check safe zones. Free, no account.">
+<meta property="og:url" content="https://subtools.me/kit">
+<meta property="og:image" content="https://subtools.me/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Caption Kit for Creators | SubTools">
+<meta name="twitter:description" content="Try caption styles live, download presets, build hooks and check safe zones. Free, no account.">
+<meta name="twitter:image" content="https://subtools.me/assets/og-image.png">
+<style>
+/* ============================================================
+   SubTools v2 - dark cinema, amber, premium creator tool
+   Homepage IS the app. Mobile-first. System fonts only.
+   ============================================================ */
+
+/* ---------- Tokens & reset ---------- */
+:root{
+  --bg:#0a0a0c; --bg-2:#101014; --surface:#17171d; --surface-2:#1f1f27;
+  --ink:#f5f2ea; --muted:#a7a29a; --faint:#6f6c66;
+  --amber:#f5a623; --amber-2:#ffc24d; --amber-ink:#1a1200;
+  --amber-soft:rgba(245,166,35,.14); --amber-line:rgba(245,166,35,.45);
+  --line:rgba(245,242,234,.09); --line-2:rgba(245,242,234,.16);
+  --ok:#3ddc84; --warn:#ffb020; --bad:#ff5c5c; --info:#6cb8ff;
+  --r:18px; --r-sm:12px; --r-pill:999px;
+  --shadow:0 24px 60px rgba(0,0,0,.55);
+  --glow:0 8px 32px rgba(245,166,35,.28);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
+  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+  /* faint cinema glow, no image needed */
+  background-image:
+    radial-gradient(900px 480px at 85% -10%,rgba(245,166,35,.10),transparent 60%),
+    radial-gradient(700px 500px at -10% 30%,rgba(90,70,180,.08),transparent 60%);
+  background-attachment:fixed;
+}
+img,video,canvas{max-width:100%;display:block}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:var(--amber-2);text-decoration:none}
+a:hover{text-decoration:underline}
+[hidden]{display:none!important}
+::selection{background:var(--amber);color:var(--amber-ink)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
+/* subtle scrollbars */
+*{scrollbar-width:thin;scrollbar-color:#33333d transparent}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-thumb{background:#33333d;border-radius:99px}
+*::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- Top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;
+  justify-content:space-between;gap:16px;padding:12px clamp(16px,4vw,40px);
+  background:rgba(10,10,12,.82);backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);
+  font-weight:800;font-size:1.15rem;letter-spacing:-.02em;min-height:44px}
+.brand:hover{text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:9px}
+.topnav{display:flex;align-items:center;gap:4px;min-width:0}
+.nav-btn,.nav-link{
+  min-height:44px;padding:10px 16px;border-radius:var(--r-pill);
+  color:var(--muted);font-weight:600;font-size:.95rem;white-space:nowrap;
+  transition:color .15s,background .15s}
+.nav-btn:hover,.nav-link:hover{color:var(--ink);text-decoration:none}
+.nav-btn[aria-selected="true"]{background:var(--ink);color:#111}
+
+
+</style>
+<style>
+.kit{width:min(1080px,100%);margin:0 auto;padding:clamp(28px,6vw,64px) clamp(16px,4vw,40px) 96px}
+.kit-eyebrow{color:var(--amber);font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin:0}
+.kit h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.02;letter-spacing:-.035em;margin:.3em 0 .35em;text-wrap:balance}
+.kit h1 .accent{color:var(--amber)}
+.kit-sub{color:var(--muted);font-size:1.15rem;line-height:1.65;max-width:38em;margin:0}
+.kit-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 8px}
+.kit-cta{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 28px;border-radius:var(--r-pill);background:var(--amber);color:var(--amber-ink);font-weight:800;font-size:1.05rem;border:0;cursor:pointer}
+.kit-cta:hover{text-decoration:none;filter:brightness(1.06)}
+.kit-cta.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line-2)}
+.kit section{margin-top:clamp(44px,7vw,72px)}
+.kit h2{font-size:clamp(1.6rem,3.5vw,2.2rem);letter-spacing:-.025em;margin:0 0 .35em}
+.kit .lede{color:var(--muted);line-height:1.7;max-width:44em;margin:0 0 24px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,28px)}
+.grid{display:grid;gap:16px}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px}
+.card:hover{border-color:var(--amber-line)}
+.card h3{margin:0;font-size:1.2rem}
+.preview{border-radius:var(--r-sm);padding:26px 16px;text-align:center;font-weight:850;line-height:1.3;background:linear-gradient(160deg,#221a33,#101826)}
+.preview .hl{padding:1px 8px;border-radius:8px}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.swatch{display:inline-flex;align-items:center;gap:7px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-pill);padding:5px 12px 5px 6px;font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+.swatch i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line-2);display:inline-block}
+.card p{color:var(--muted);line-height:1.65;margin:0;font-size:.98rem}
+.card p b{color:var(--ink)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.copy-btn{min-height:48px;padding:11px 22px;border-radius:var(--r-pill);border:1.5px solid var(--amber-line);color:var(--amber-2);font-weight:800;background:var(--amber-soft);cursor:pointer}
+.copy-btn:hover{filter:brightness(1.15)}
+.copy-btn.plain{border-color:var(--line-2);color:var(--ink);background:var(--surface-2)}
+/* Playground */
+.play-grid{display:grid;gap:24px}
+@media(min-width:820px){.play-grid{grid-template-columns:320px 1fr;align-items:start}}
+.phone-frame{width:min(300px,82vw);aspect-ratio:9/16;margin:0 auto;border-radius:40px;padding:10px;background:#000;border:1px solid var(--line-2);box-shadow:var(--shadow),var(--glow);position:relative}
+.phone-screen2{position:relative;height:100%;border-radius:32px;overflow:hidden;background:linear-gradient(165deg,#2b1a3e,#101826 55%,#0c0c10)}
+.phone-notch2{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:36%;height:20px;border-radius:99px;background:#000;z-index:4}
+.scene-blob{position:absolute;border-radius:50%;filter:blur(36px);opacity:.7}
+.play-caption{position:absolute;left:7%;right:7%;transform:translateY(-50%);text-align:center;line-height:1.3;z-index:3;overflow-wrap:break-word}
+.play-word{padding:1px 7px;border-radius:8px;transition:background .18s,color .18s,opacity .18s}
+.controls{display:grid;gap:18px}
+.field label{display:block;font-weight:800;margin:0 0 8px}
+.field .hint{color:var(--faint);font-size:.9rem;margin:6px 0 0;line-height:1.55}
+.text-in{width:100%;min-height:54px;padding:13px 16px;border-radius:var(--r-sm);border:1.5px solid var(--line-2);background:var(--bg-2);color:var(--ink);font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:46px;padding:10px 16px;border-radius:var(--r-pill);border:1.5px solid var(--line-2);background:var(--surface-2);color:var(--muted);font-weight:750;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--amber);color:var(--amber-ink);border-color:var(--amber)}
+.slider-row{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
+.slider-row label{margin:0}
+.slider-row output{font-family:var(--mono);color:var(--amber-2);font-weight:700;min-width:64px;text-align:right;background:var(--surface-2);border:1px solid var(--line);border-radius:99px;padding:4px 10px}
+input[type=range]{grid-column:1/-1;width:100%;min-height:44px;accent-color:var(--amber);cursor:pointer;-webkit-appearance:none;appearance:none;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line-2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;margin-top:-12px;border-radius:50%;background:var(--amber);border:3px solid #111;box-shadow:0 3px 12px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line-2)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--amber);border:3px solid #111;box-shadow:0 3px 12px rgba(0,0,0,.5)}
+.color-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+input[type=color]{width:64px;height:48px;border:1.5px solid var(--line-2);border-radius:12px;background:var(--surface-2);padding:4px;cursor:pointer}
+.toggle-row{display:flex;flex-wrap:wrap;gap:10px}
+.toggle{min-height:48px;padding:11px 20px;border-radius:var(--r-pill);border:1.5px solid var(--line-2);background:var(--surface-2);color:var(--muted);font-weight:750;cursor:pointer}
+.toggle[aria-pressed="true"]{background:var(--amber-soft);color:var(--amber-2);border-color:var(--amber-line)}
+/* Hooks */
+.hook-out{display:grid;gap:12px;margin-top:18px}
+.hook-line{display:flex;gap:12px;align-items:center;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:14px 16px}
+.hook-line p{flex:1;margin:0;line-height:1.55;font-weight:650}
+.hook-line .copy-btn{min-height:44px;padding:9px 18px;flex:none}
+.formula-grid{display:grid;gap:12px;margin-top:22px}
+@media(min-width:720px){.formula-grid{grid-template-columns:1fr 1fr}}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:16px 18px}
+.formula h3{margin:0 0 6px;font-size:1.02rem}
+.formula p{margin:0;color:var(--muted);line-height:1.6;font-size:.95rem}
+/* Safe zones */
+.zone-grid{display:grid;gap:24px}
+@media(min-width:820px){.zone-grid{grid-template-columns:320px 1fr;align-items:start}}
+.zone{position:absolute;z-index:2;display:grid;place-items:center;text-align:center;font-size:.72rem;font-weight:800;letter-spacing:.04em;color:#fff;background:rgba(255,92,92,.34);border:1.5px dashed rgba(255,92,92,.85);padding:4px;overflow:hidden}
+.zone span{pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.zone-top{align-items:end;padding-bottom:5px}
+.zone-side span{writing-mode:vertical-rl;letter-spacing:.08em}
+.zone.safe-note{background:rgba(61,220,132,.16);border-color:rgba(61,220,132,.7)}
+.zone-caption{position:absolute;left:7%;right:21%;transform:translateY(-50%);z-index:3;text-align:center;font-weight:850;font-size:1.25rem;line-height:1.3;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.zone-caption span{background:var(--amber);color:var(--amber-ink);padding:1px 8px;border-radius:8px;text-shadow:none}
+.zone-status{font-weight:800;font-size:1.08rem;margin:0 0 8px}
+.zone-status.ok{color:var(--ok)}
+.zone-status.bad{color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:.98rem;margin-top:22px}
+@media(max-width:640px){table,thead,tbody,tr,td{display:block;width:100%}thead{display:none}table{border:0}tbody{display:grid;gap:12px}tr{background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-sm);padding:8px 16px}td{border:0;border-bottom:1px solid var(--line);padding:10px 0}td:last-child{border-bottom:0}td::before{display:block;color:var(--amber-2);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}td:nth-child(1)::before{content:'Platform'}td:nth-child(2)::before{content:'Caption height from top'}td:nth-child(3)::before{content:'Max caption width'}td:nth-child(4)::before{content:'Keep clear'}}
+th,td{border:1px solid var(--line-2);padding:12px 14px;text-align:left;vertical-align:top}
+th{background:var(--surface-2)}
+td{color:var(--muted);line-height:1.6}
+td b{color:var(--ink)}
+.note{color:var(--faint);line-height:1.7;font-size:.95rem}
+/* Checklist */
+.check-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.check-list li{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-sm)}
+.check-list label{display:flex;gap:14px;align-items:flex-start;padding:16px;cursor:pointer;line-height:1.6;min-height:56px}
+.check-list input{width:26px;height:26px;flex:none;accent-color:var(--amber);margin-top:1px}
+.check-list .done span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--amber);text-decoration-thickness:2px}
+.progress{height:12px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin:18px 0 8px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--amber-2));border-radius:99px;transition:width .25s}
+.final{background:var(--surface);border:1px solid var(--amber-line);border-radius:var(--r);padding:clamp(24px,4vw,40px);text-align:center}
+.final h2{margin-top:0}
+.final p{color:var(--muted);line-height:1.7;max-width:36em;margin:0 auto 22px}
+.final .kit-ctas{justify-content:center;margin:0}
+.kit-footer{border-top:1px solid var(--line);padding:26px clamp(16px,4vw,40px);display:flex;flex-wrap:wrap;gap:10px 26px;color:var(--muted);font-size:.92rem}
+.kit-footer{align-items:center}
+.kit-footer a{color:var(--muted);font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.kit-footer .bug-report{color:var(--ink)}
+.kit-footer .bug-report a{color:var(--amber-2);font-weight:800;padding:0 4px}
+@media(prefers-reduced-motion:reduce){.progress i,.play-word{transition:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="https://subtools.me/" aria-label="SubTools home"><img src="https://subtools.me/assets/logo-512.png" alt="" width="34" height="34"><span>SubTools</span></a>
+  <nav class="topnav" aria-label="Main">
+    <a class="nav-link" href="https://subtools.me/">Captions</a>
+    <a class="nav-link" href="https://subtools.me/subtitle-tools">Subtitle Tools</a>
+    <a class="nav-link" href="https://subtools.me/kit" aria-current="page">Free Kit</a>
+    <a class="nav-link" href="https://subtools.me/guides/">Guides</a>
+  </nav>
+</header>
+
+<main class="kit">
+  <p class="kit-eyebrow">Free creator kit</p>
+  <h1>Free Caption Kit<br>for <span class="accent">Creators.</span></h1>
+  <p class="kit-sub">Try caption styles live on a phone preview, download the preset, build your hook, and check the safe zone before you post. Bookmark this page and use it on every video. No account, no watermark.</p>
+  <div class="kit-ctas">
+    <a class="kit-cta" href="https://subtools.me/">Make free captions</a>
+    <a class="kit-cta ghost" href="#playground">Try the styles</a>
+    <button type="button" class="kit-cta ghost" id="copy-kit-top">Copy kit link</button>
+  </div>
+
+  <section id="playground" aria-label="Caption style playground">
+    <h2>Style playground</h2>
+    <p class="lede">Pick a style, type your own words, and watch the highlight move word by word, the way it will on the video. Tune the size, height and highlight color, then copy the recipe or download the preset file for your editor.</p>
+    <div class="panel play-grid">
+      <div class="phone-frame" aria-label="Phone preview of your caption style">
+        <div class="phone-screen2">
+          <div class="phone-notch2"></div>
+          <div class="scene-blob" style="width:200px;height:200px;background:#f5a623;top:-50px;right:-60px"></div>
+          <div class="scene-blob" style="width:180px;height:180px;background:#7a4dff;bottom:10%;left:-60px"></div>
+          <div class="scene-blob" style="width:110px;height:110px;background:#ff5c8a;top:42%;right:-30px"></div>
+          <div class="play-caption" id="play-caption"></div>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="field">
+          <label id="recipe-label">Style</label>
+          <div class="chips" id="recipe-chips" role="group" aria-labelledby="recipe-label"></div>
+        </div>
+        <div class="field">
+          <label for="play-text">Your words</label>
+          <input class="text-in" id="play-text" type="text" maxlength="90" value="STOP paying for captions today" autocomplete="off">
+          <p class="hint">Short lines win. Two to five words on screen at a time is the sweet spot.</p>
+        </div>
+        <div class="field slider-row">
+          <label for="play-size">Caption size</label><output id="play-size-out"></output>
+          <input type="range" id="play-size" min="36" max="96" step="2">
+        </div>
+        <div class="field slider-row">
+          <label for="play-height">Height from top</label><output id="play-height-out"></output>
+          <input type="range" id="play-height" min="40" max="82" step="1">
+        </div>
+        <div class="field">
+          <label for="play-color">Highlight color</label>
+          <div class="color-row">
+            <input type="color" id="play-color" value="#FFD60A">
+            <span class="swatch"><i id="play-color-dot" style="background:#FFD60A"></i><span id="play-color-hex">#FFD60A</span></span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Options</label>
+          <div class="toggle-row">
+            <button type="button" class="toggle" id="toggle-anim" aria-pressed="true">Word animation</button>
+            <button type="button" class="toggle" id="toggle-caps" aria-pressed="false">ALL CAPS</button>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="copy-btn" id="copy-recipe">Copy recipe</button>
+          <button type="button" class="copy-btn plain" id="copy-css">Copy CSS</button>
+          <button type="button" class="copy-btn plain" id="copy-ass-line">Copy ASS style line</button>
+          <button type="button" class="copy-btn plain" id="dl-ass">Download .ass preset</button>
+          <button type="button" class="copy-btn plain" id="dl-srt">Download .srt sample</button>
+        </div>
+        <p class="note" id="recipe-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="styles" aria-label="Caption style recipes">
+    <h2>8 caption style recipes</h2>
+    <p class="lede">The same 8 styles as the playground, with colors and best use. Tap Try it to load one above and make it yours. Sizes are for a 1080 by 1920 vertical video.</p>
+    <div class="grid" id="recipe-grid"></div>
+    <noscript><p class="note">Turn on JavaScript to use the playground, hook builder and downloads. The caption maker itself is on the home page.</p></noscript>
+  </section>
+
+  <section id="hooks" aria-label="Hook builder">
+    <h2>Hook builder</h2>
+    <p class="lede">Pick the angle, type your topic, get 5 ready hooks for the first 3 seconds. Say the hook out loud and put the same words on screen as captions. Keep it under 12 words and do not explain before the hook lands.</p>
+    <div class="panel">
+      <div class="controls">
+        <div class="field">
+          <label id="hook-cat-label">Angle</label>
+          <div class="chips" id="hook-cats" role="group" aria-labelledby="hook-cat-label"></div>
+        </div>
+        <div class="field">
+          <label for="hook-topic">Your topic</label>
+          <input class="text-in" id="hook-topic" type="text" maxlength="60" value="captions" autocomplete="off" placeholder="captions, fitness, cooking, money">
+        </div>
+        <div class="btn-row" style="margin-top:0">
+          <button type="button" class="copy-btn" id="build-hooks">Build 5 hooks</button>
+          <button type="button" class="copy-btn plain" id="copy-all-hooks">Copy all hooks</button>
+        </div>
+      </div>
+      <div class="hook-out" id="hook-out" aria-live="polite"></div>
+    </div>
+    <div class="formula-grid" id="formula-grid"></div>
+  </section>
+
+  <section id="safe-zones" aria-label="Caption safe zones">
+    <h2>Safe-zone checker</h2>
+    <p class="lede">Every app draws buttons over your video. Pick a platform, slide the caption up and down, and keep it out of the red zones. Overlays move with device and app version, so leave a margin.</p>
+    <div class="panel zone-grid">
+      <div class="phone-frame" aria-label="Phone preview with platform button zones">
+        <div class="phone-screen2" id="zone-screen">
+          <div class="phone-notch2"></div>
+          <div class="scene-blob" style="width:200px;height:200px;background:#f5a623;top:-50px;right:-60px"></div>
+          <div class="scene-blob" style="width:180px;height:180px;background:#7a4dff;bottom:10%;left:-60px"></div>
+          <div id="zone-layer"></div>
+          <div class="zone-caption" id="zone-caption">your captions <span>stay readable</span></div>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="field">
+          <label id="zone-label">Platform</label>
+          <div class="chips" id="zone-chips" role="group" aria-labelledby="zone-label"></div>
+        </div>
+        <div class="field slider-row">
+          <label for="zone-height">Caption height from top</label><output id="zone-height-out"></output>
+          <input type="range" id="zone-height" min="35" max="92" step="1" value="65">
+        </div>
+        <div>
+          <p class="zone-status ok" id="zone-status"></p>
+          <p class="note" id="zone-note" style="margin:0"></p>
+        </div>
+        <div class="btn-row" style="margin-top:0">
+          <button type="button" class="copy-btn" id="zone-snap">Snap to safe height</button>
+          <a class="copy-btn plain" href="https://subtools.me/guides/caption-safe-zones-tiktok-reels-shorts" style="display:inline-flex;align-items:center">Safe zones guide</a>
+        </div>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Platform</th><th>Caption height from top</th><th>Max caption width</th><th>Keep clear</th></tr></thead>
+      <tbody>
+        <tr><td><b>TikTok</b></td><td>62% to 70%</td><td>70% of frame width</td><td>Bottom 25% for description, right 15% for action buttons, top 10% for tabs.</td></tr>
+        <tr><td><b>Instagram Reels</b></td><td>60% to 68%</td><td>68% of frame width</td><td>Bottom 30% for caption and audio label, right 15% for action buttons.</td></tr>
+        <tr><td><b>YouTube Shorts</b></td><td>62% to 70%</td><td>70% of frame width</td><td>Bottom 22% for title and channel row, right 14% for action buttons.</td></tr>
+        <tr><td><b>One video, everywhere</b></td><td><b>65%</b> is the safe middle</td><td><b>68%</b> of frame width</td><td>Design for Reels, the strictest bottom block, and the rest will clear.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="checklist" aria-label="60 second caption checklist">
+    <h2>The 60-second caption checklist</h2>
+    <p class="lede">Run this before every post. It takes one minute and saves the video from the three silent killers: wrong words, covered text, and a weak first line.</p>
+    <div class="panel">
+      <ul class="check-list" id="check-list"></ul>
+      <div class="progress" aria-hidden="true"><i id="check-bar"></i></div>
+      <p class="note" id="check-status" aria-live="polite"></p>
+      <div class="btn-row">
+        <button type="button" class="copy-btn" id="copy-checklist">Copy checklist</button>
+        <button type="button" class="copy-btn plain" id="reset-checklist">Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" aria-label="Make captions and share the kit">
+    <h2>Now make the captions. Free.</h2>
+    <p>Drop your video, pick a style from this kit, fix any word, export. Everything runs in your browser. Nothing is uploaded, no account, no watermark. Bookmark this kit and send it to one creator who still pays for captions.</p>
+    <div class="kit-ctas">
+      <a class="kit-cta" href="https://subtools.me/">Make free captions</a>
+      <button type="button" class="kit-cta ghost" id="copy-kit">Copy kit link</button>
+      <button type="button" class="kit-cta ghost" id="share-kit">Share the kit</button>
+      <a class="kit-cta ghost" href="https://subtools.me/subtitle-tools">Subtitle tools</a>
+    </div>
+  </section>
+</main>
+
+<footer class="kit-footer">
+  <span>SubTools: free, private, in your browser.</span>
+  <a href="https://subtools.me/">Captions</a>
+  <a href="https://subtools.me/subtitle-tools">Subtitle Tools</a>
+  <a href="https://subtools.me/kit">Free Kit</a>
+  <a href="https://subtools.me/guides/">Guides</a>
+  <span class="bug-report">Found a bug? Email <a href="mailto:hello@subtools.me?subject=SubTools%20bug%20report">hello@subtools.me</a></span>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var KIT_URL = "https://subtools.me/kit";
+
+  var RECIPES = [
+    { id: "bold-highlight", name: "Bold Highlight", text: "#FFFFFF", hl: "#FFD60A", onHl: "#111111", mode: "box",
+      font: "Arial Black, Arial, sans-serif", fontName: "Arial", weight: 850, size: 70, height: 62, caps: false,
+      fontDesc: "heavy sans, key words in caps", best: "business, money, advice and talking-head clips", sample: "STOP paying for captions" },
+    { id: "big-stroke", name: "Big Stroke", text: "#FFFFFF", hl: "#FF3B30", onHl: "#FFFFFF", mode: "color",
+      font: "'Arial Rounded MT Bold', Arial, sans-serif", fontName: "Arial", weight: 900, size: 88, height: 58, caps: true, stroke: "#000000",
+      fontDesc: "extra bold rounded sans, all caps, thick stroke", best: "challenges, reactions, high-energy entertainment", sample: "THIS CHANGES EVERYTHING" },
+    { id: "minimal-podcast", name: "Minimal Podcast", text: "#F5F2EA", hl: "#FFC24D", onHl: "#111111", mode: "color",
+      font: "Helvetica, Arial, sans-serif", fontName: "Arial", weight: 600, size: 48, height: 70, caps: false, box: "rgba(0,0,0,.45)",
+      fontDesc: "clean medium sans, sentence case, soft dark box", best: "podcasts, interviews, calm talking clips", sample: "and that is when it clicked for me" },
+    { id: "karaoke-words", name: "Karaoke Words", text: "#8E8E93", hl: "#3DDC84", onHl: "#0B0B0F", mode: "color",
+      font: "Arial, sans-serif", fontName: "Arial", weight: 800, size: 62, height: 60, caps: false,
+      fontDesc: "bold sans, words light up as spoken", best: "storytelling, lyrics, language learning, retention", sample: "watch every word light up" },
+    { id: "neon-gaming", name: "Neon Gaming", text: "#00E5FF", hl: "#FF2E93", onHl: "#FFFFFF", mode: "color",
+      font: "'Arial Narrow', Arial, sans-serif", fontName: "Arial", weight: 850, size: 66, height: 64, caps: true, glow: true,
+      fontDesc: "bold condensed sans, all caps, neon glow", best: "gaming, streams, clips with dark footage", sample: "NO WAY THAT WORKED" },
+    { id: "clean-documentary", name: "Clean Documentary", text: "#FFFFFF", hl: "#FFC24D", onHl: "#111111", mode: "color",
+      font: "Helvetica, Arial, sans-serif", fontName: "Arial", weight: 500, size: 44, height: 74, caps: false,
+      fontDesc: "regular sans, sentence case, slight letter spacing", best: "travel, documentary, brand films, quiet stories", sample: "The city wakes before the sun." },
+    { id: "amber-boxes", name: "Amber Boxes", text: "#1A1200", hl: "#F5A623", onHl: "#1A1200", mode: "allbox",
+      font: "Arial, sans-serif", fontName: "Arial", weight: 800, size: 60, height: 61, caps: false,
+      fontDesc: "bold sans, lowercase, every word on its own box", best: "tutorials, product clips, friendly explainers", sample: "free captions forever" },
+    { id: "purple-pop", name: "Purple Pop", text: "#FFFFFF", hl: "#7A4DFF", onHl: "#FFFFFF", mode: "box",
+      font: "'Arial Rounded MT Bold', Arial, sans-serif", fontName: "Arial", weight: 800, size: 64, height: 60, caps: false,
+      fontDesc: "bold rounded sans, highlight on key words", best: "education, tips, list videos, younger audiences", sample: "one simple rule" }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+  function copyText(text, btn) {
+    function done() {
+      if (!btn) return;
+      var old = btn.textContent;
+      btn.textContent = "Copied";
+      setTimeout(function () { btn.textContent = old; }, 1600);
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else { fallback(); }
+  }
+  function download(name, text, type) {
+    var blob = new Blob([text], { type: type || "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  /* ---------- Playground ---------- */
+  var state = { recipe: RECIPES[0], size: RECIPES[0].size, height: RECIPES[0].height,
+    hl: RECIPES[0].hl, anim: true, caps: false, word: 0 };
+  var textCustom = false;
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var timer = null;
+
+  var chipsBox = $("recipe-chips");
+  RECIPES.forEach(function (r) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = r.name;
+    b.setAttribute("aria-pressed", r === state.recipe ? "true" : "false");
+    b.addEventListener("click", function () { selectRecipe(r, true); });
+    b.dataset.recipe = r.id;
+    chipsBox.appendChild(b);
+  });
+
+  function selectRecipe(r, loadSample) {
+    state.recipe = r; state.size = r.size; state.height = r.height; state.hl = r.hl;
+    state.caps = !!r.caps; state.word = 0;
+    chipsBox.querySelectorAll(".chip").forEach(function (c) {
+      c.setAttribute("aria-pressed", c.dataset.recipe === r.id ? "true" : "false");
+    });
+    $("play-size").value = r.size;
+    $("play-height").value = r.height;
+    $("play-color").value = r.hl;
+    $("toggle-caps").setAttribute("aria-pressed", state.caps ? "true" : "false");
+    if (loadSample && !textCustom) $("play-text").value = r.sample;
+    renderPlay();
+  }
+
+  function playWords() {
+    var raw = $("play-text").value.trim() || "your captions here";
+    if (state.caps) raw = raw.toUpperCase();
+    return raw.split(/\s+/).slice(0, 14);
+  }
+
+  function renderPlay() {
+    var r = state.recipe;
+    var words = playWords();
+    if (state.word >= words.length) state.word = 0;
+    var cap = $("play-caption");
+    cap.style.top = state.height + "%";
+    cap.style.fontFamily = r.font;
+    cap.style.fontWeight = r.weight;
+    /* Preview phone is about 280px wide for a 1080 frame: scale down. */
+    cap.style.fontSize = Math.max(13, Math.round(state.size * 0.30)) + "px";
+    cap.style.color = r.text;
+    cap.style.textShadow = r.glow
+      ? "0 0 14px " + r.text
+      : (r.stroke ? "0 3px 0 " + r.stroke + ", 0 2px 12px rgba(0,0,0,.7)" : "0 2px 12px rgba(0,0,0,.75)");
+    cap.style.webkitTextStroke = r.stroke ? "1.5px " + r.stroke : "";
+    cap.style.background = r.box || "transparent";
+    cap.style.borderRadius = r.box ? "12px" : "0";
+    cap.style.padding = r.box ? "8px 10px" : "0";
+    cap.innerHTML = words.map(function (w, i) {
+      var active = state.anim && i === state.word;
+      var style = "";
+      if (r.mode === "allbox") {
+        style = "background:" + state.hl + ";color:" + r.onHl + ";text-shadow:none;" +
+          (active ? "box-shadow:0 4px 16px rgba(0,0,0,.45);" : "opacity:.82;");
+      } else if (active && r.mode === "box") {
+        style = "background:" + state.hl + ";color:" + r.onHl + ";text-shadow:none;-webkit-text-stroke:0;";
+      } else if (active && r.mode === "color") {
+        style = "color:" + state.hl + ";";
+      }
+      return '<span class="play-word" style="' + style + '">' + esc(w) + "</span>";
+    }).join(" ");
+    $("play-size-out").textContent = state.size + " px";
+    $("play-height-out").textContent = state.height + "%";
+    $("play-color-hex").textContent = state.hl.toUpperCase();
+    $("play-color-dot").style.background = state.hl;
+    $("recipe-note").textContent = r.name + ": " + r.fontDesc + ". Best for " + r.best + ".";
+    restartAnim(words.length);
+  }
+
+  function restartAnim(count) {
+    if (timer) { clearInterval(timer); timer = null; }
+    if (!state.anim || reduced || count < 2) return;
+    timer = setInterval(function () {
+      state.word = (state.word + 1) % count;
+      var words = playWords();
+      if (words.length !== count) { renderPlay(); return; }
+      /* Light-touch update: re-render only the caption words. */
+      var keep = timer; timer = null;
+      renderPlayWordsOnly();
+      timer = keep;
+    }, 420);
+  }
+  function renderPlayWordsOnly() {
+    var r = state.recipe;
+    var words = playWords();
+    $("play-caption").innerHTML = words.map(function (w, i) {
+      var active = state.anim && i === state.word;
+      var style = "";
+      if (r.mode === "allbox") {
+        style = "background:" + state.hl + ";color:" + r.onHl + ";text-shadow:none;" +
+          (active ? "box-shadow:0 4px 16px rgba(0,0,0,.45);" : "opacity:.82;");
+      } else if (active && r.mode === "box") {
+        style = "background:" + state.hl + ";color:" + r.onHl + ";text-shadow:none;-webkit-text-stroke:0;";
+      } else if (active && r.mode === "color") {
+        style = "color:" + state.hl + ";";
+      }
+      return '<span class="play-word" style="' + style + '">' + esc(w) + "</span>";
+    }).join(" ");
+  }
+
+  $("play-text").addEventListener("input", function () { textCustom = true; state.word = 0; renderPlay(); });
+  $("play-size").addEventListener("input", function (e) { state.size = +e.target.value; renderPlay(); });
+  $("play-height").addEventListener("input", function (e) { state.height = +e.target.value; renderPlay(); });
+  $("play-color").addEventListener("input", function (e) { state.hl = e.target.value.toUpperCase(); renderPlay(); });
+  $("toggle-anim").addEventListener("click", function () {
+    state.anim = !state.anim;
+    this.setAttribute("aria-pressed", state.anim ? "true" : "false");
+    renderPlay();
+  });
+  $("toggle-caps").addEventListener("click", function () {
+    state.caps = !state.caps;
+    this.setAttribute("aria-pressed", state.caps ? "true" : "false");
+    renderPlay();
+  });
+
+  function recipeText() {
+    var r = state.recipe;
+    return r.name + " caption recipe: text " + r.text + ", highlight " + state.hl +
+      (r.mode !== "color" ? " with " + r.onHl + " text on it" : "") +
+      ", " + r.fontDesc + ", " + state.size + "px on 1080x1920, centered at " +
+      state.height + "% from top, highlight one word at a time. Best for " + r.best +
+      ". Free kit: " + KIT_URL;
+  }
+  function cssText() {
+    var r = state.recipe;
+    return ".caption {\n" +
+      "  font-family: " + r.font + ";\n" +
+      "  font-weight: " + r.weight + ";\n" +
+      "  font-size: " + state.size + "px; /* on a 1080x1920 frame */\n" +
+      "  color: " + r.text + ";\n" +
+      "  text-align: center;\n" +
+      "  line-height: 1.3;\n" +
+      (r.stroke ? "  -webkit-text-stroke: 3px " + r.stroke + ";\n" : "") +
+      (r.glow ? "  text-shadow: 0 0 18px " + r.text + ";\n" : "  text-shadow: 0 3px 14px rgba(0,0,0,.75);\n") +
+      "}\n.caption .active {\n" +
+      (r.mode === "color" ? "  color: " + state.hl + ";\n"
+        : "  background: " + state.hl + ";\n  color: " + r.onHl + ";\n  padding: 2px 12px;\n  border-radius: 12px;\n  text-shadow: none;\n") +
+      "}\n/* Place the caption block at " + state.height + "% from the top of the frame. */";
+  }
+  function assColor(hex) {
+    var h = hex.replace("#", "");
+    if (h.length === 3) h = h.split("").map(function (c) { return c + c; }).join("");
+    var r = h.slice(0, 2), g = h.slice(2, 4), b = h.slice(4, 6);
+    return ("&H00" + b + g + r).toUpperCase();
+  }
+  function assStyleLine() {
+    var r = state.recipe;
+    var marginV = Math.max(40, Math.round((100 - state.height) / 100 * 1920));
+    var outline = r.stroke ? 4 : 2;
+    return "Style: SubTools," + r.fontName + "," + state.size + "," +
+      assColor(r.mode === "allbox" ? r.onHl : r.text) + "," + assColor(state.hl) + "," +
+      assColor(r.stroke || "#000000") + ",&H64000000," + (r.weight >= 700 ? -1 : 0) +
+      ",0,0,0,100,100,0,0,1," + outline + ",1,2,90,90," + marginV + ",1";
+  }
+  function assFile() {
+    var r = state.recipe;
+    var words = playWords();
+    var lines = [
+      "[Script Info]",
+      "Title: SubTools " + r.name + " caption preset",
+      "ScriptType: v4.00+",
+      "PlayResX: 1080",
+      "PlayResY: 1920",
+      "WrapStyle: 0",
+      "ScaledBorderAndShadow: yes",
+      "",
+      "[V4+ Styles]",
+      "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+      assStyleLine(),
+      "",
+      "[Events]",
+      "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
+    ];
+    /* One dialogue per word group with karaoke timing, so the highlight
+       can sweep in players and editors that support ASS karaoke. */
+    var per = 0.42;
+    function ts(sec) {
+      var m = Math.floor(sec / 60), s = sec - m * 60;
+      return "0:" + (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s.toFixed(2);
+    }
+    var karaoke = words.map(function (w) {
+      return "{\\k" + Math.round(per * 100) + "}" + w.replace(/,/g, " ");
+    }).join(" ");
+    lines.push("Dialogue: 0," + ts(0) + "," + ts(words.length * per) + ",SubTools,,0,0,0,," + karaoke);
+    lines.push("");
+    lines.push("; Preset from the free SubTools caption kit: " + KIT_URL);
+    lines.push("; Recipe: " + recipeText());
+    return lines.join("\n") + "\n";
+  }
+  function srtFile() {
+    var words = playWords();
+    var per = 0.42, out = [];
+    function ts(sec) {
+      var ms = Math.round(sec * 1000);
+      var h = Math.floor(ms / 3600000), m = Math.floor(ms % 3600000 / 60000),
+          s = Math.floor(ms % 60000 / 1000), x = ms % 1000;
+      function p(n, l) { n = String(n); while (n.length < l) n = "0" + n; return n; }
+      return p(h, 2) + ":" + p(m, 2) + ":" + p(s, 2) + "," + p(x, 3);
+    }
+    for (var i = 0; i < words.length; i += 4) {
+      var chunk = words.slice(i, i + 4).join(" ");
+      out.push(String(out.length / 4 + 1));
+      out.push(ts(i * per) + " --> " + ts(Math.min(words.length, i + 4) * per));
+      out.push(chunk);
+      out.push("");
+    }
+    return out.join("\n");
+  }
+
+  $("copy-recipe").addEventListener("click", function () { copyText(recipeText(), this); });
+  $("copy-css").addEventListener("click", function () { copyText(cssText(), this); });
+  $("copy-ass-line").addEventListener("click", function () { copyText(assStyleLine(), this); });
+  $("dl-ass").addEventListener("click", function () {
+    download("subtools-" + state.recipe.id + "-preset.ass", assFile(), "text/plain;charset=utf-8");
+  });
+  $("dl-srt").addEventListener("click", function () {
+    download("subtools-caption-sample.srt", srtFile(), "text/plain;charset=utf-8");
+  });
+
+  /* ---------- Recipe cards ---------- */
+  var grid = $("recipe-grid");
+  RECIPES.forEach(function (r) {
+    var card = document.createElement("article");
+    card.className = "card";
+    var sampleWords = r.sample.split(/\s+/);
+    var mid = Math.min(1, sampleWords.length - 1);
+    var sampleHtml = sampleWords.map(function (w, i) {
+      if (r.mode === "allbox") return '<span class="hl" style="background:' + r.hl + ';color:' + r.onHl + '">' + esc(w) + "</span>";
+      if (i === mid && r.mode === "box") return '<span class="hl" style="background:' + r.hl + ';color:' + r.onHl + ';text-shadow:none">' + esc(w) + "</span>";
+      if (i === mid && r.mode === "color") return '<span style="color:' + r.hl + '">' + esc(w) + "</span>";
+      return esc(w);
+    }).join(" ");
+    card.innerHTML =
+      '<div class="preview" style="font-family:' + r.font + ';font-weight:' + r.weight +
+      ';color:' + (r.mode === "allbox" ? r.onHl : r.text) + ';font-size:' +
+      Math.max(17, Math.round(r.size * 0.30)) + 'px;' +
+      (r.stroke ? "-webkit-text-stroke:1.5px " + r.stroke + ";" : "") +
+      (r.glow ? "text-shadow:0 0 14px " + r.text + ";" : "text-shadow:0 2px 10px rgba(0,0,0,.7);") +
+      '">' + sampleHtml + "</div>" +
+      "<h3>" + r.name + "</h3>" +
+      '<div class="swatches">' +
+      '<span class="swatch"><i style="background:' + r.text + '"></i>' + r.text + " text</span>" +
+      '<span class="swatch"><i style="background:' + r.hl + '"></i>' + r.hl + " highlight</span>" +
+      "</div>" +
+      "<p><b>Font:</b> " + r.fontDesc + ". <b>Size:</b> " + r.size + " px. <b>Position:</b> " + r.height + "% from the top.</p>" +
+      "<p><b>Best for:</b> " + r.best + ".</p>" +
+      '<div class="btn-row"><button type="button" class="copy-btn" data-try="' + r.id + '">Try it live</button>' +
+      '<button type="button" class="copy-btn plain" data-copy-recipe="' + r.id + '">Copy recipe</button></div>';
+    grid.appendChild(card);
+  });
+  grid.addEventListener("click", function (e) {
+    var tryId = e.target.getAttribute("data-try");
+    var copyId = e.target.getAttribute("data-copy-recipe");
+    if (tryId) {
+      var r = RECIPES.filter(function (x) { return x.id === tryId; })[0];
+      selectRecipe(r, true);
+      document.getElementById("playground").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    }
+    if (copyId) {
+      var r2 = RECIPES.filter(function (x) { return x.id === copyId; })[0];
+      var keep = state.recipe;
+      copyText(r2.name + " caption recipe: text " + r2.text + ", highlight " + r2.hl + ", " +
+        r2.fontDesc + ", " + r2.size + "px on 1080x1920, centered at " + r2.height +
+        "% from top, highlight one word at a time. Best for " + r2.best + ". Free kit: " + KIT_URL, e.target);
+      state.recipe = keep;
+    }
+  });
+
+  /* ---------- Hook builder ---------- */
+  var HOOK_CATS = [
+    { id: "mistake", name: "Mistake", hooks: [
+      "Stop doing {t} like this. Do this instead.",
+      "You are doing {t} wrong, and it shows in 3 seconds.",
+      "My biggest {t} mistake cost me months. Here is the fix.",
+      "3 {t} mistakes. Number 2 is killing your results.",
+      "Nobody talks about why your {t} looks cheap."
+    ]},
+    { id: "money", name: "Money", hooks: [
+      "Stop paying for {t}. This free way works.",
+      "Before you buy another {t} tool, watch this.",
+      "This free website does what paid {t} apps charge for.",
+      "I saved real money by changing one {t} setting.",
+      "Your {t} budget is leaking here. Plug it today."
+    ]},
+    { id: "secret", name: "Secret", hooks: [
+      "Nobody talks about this {t} trick. Watch closely.",
+      "The {t} setting nobody turns on. Here it is.",
+      "Watch what happens to {t} at second 20.",
+      "This looks like normal {t}. It is not.",
+      "One hidden {t} rule changes everything."
+    ]},
+    { id: "before-after", name: "Before / after", hooks: [
+      "I fixed my {t} for 30 days. Here is what changed.",
+      "Before and after: same video, better {t}.",
+      "Day 1 of {t} vs day 30. The gap is wild.",
+      "This was my {t} last month. Look at it now.",
+      "Watch this {t} transform in 10 seconds."
+    ]},
+    { id: "list", name: "List", hooks: [
+      "3 {t} settings. Number 2 saves every video.",
+      "5 {t} rules I wish I knew on day one.",
+      "If you post every day, these {t} rules matter.",
+      "7 {t} checks before you hit publish.",
+      "The only {t} checklist you need this week."
+    ]}
+  ];
+  var hookCat = HOOK_CATS[0];
+  var currentHooks = [];
+  var catsBox = $("hook-cats");
+  HOOK_CATS.forEach(function (c) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = c.name;
+    b.setAttribute("aria-pressed", c === hookCat ? "true" : "false");
+    b.addEventListener("click", function () {
+      hookCat = c;
+      catsBox.querySelectorAll(".chip").forEach(function (x) {
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      buildHooks();
+    });
+    catsBox.appendChild(b);
+  });
+  function buildHooks() {
+    var topic = ($("hook-topic").value.trim() || "captions").toLowerCase();
+    currentHooks = hookCat.hooks.map(function (h) { return h.replace(/\{t\}/g, topic); });
+    var out = $("hook-out");
+    out.innerHTML = "";
+    currentHooks.forEach(function (h) {
+      var row = document.createElement("div");
+      row.className = "hook-line";
+      row.innerHTML = "<p>" + esc(h) + '</p><button type="button" class="copy-btn plain">Copy</button>';
+      row.querySelector("button").addEventListener("click", function () { copyText(h, this); });
+      out.appendChild(row);
+    });
+  }
+  $("build-hooks").addEventListener("click", buildHooks);
+  $("hook-topic").addEventListener("input", buildHooks);
+  $("copy-all-hooks").addEventListener("click", function () {
+    copyText(currentHooks.join("\n") + "\n\nFree caption kit: " + KIT_URL, this);
+  });
+  buildHooks();
+
+  var FORMULAS = [
+    ["Stop doing X", "Stop [painful habit]. Do [simple fix] instead."],
+    ["Nobody talks about this", "Nobody talks about [hidden cause] behind [visible problem]."],
+    ["I tried X for 30 days", "I did [action] for [time]. Here is what changed."],
+    ["You are doing X wrong", "You are doing [common thing] wrong. Here is the fix."],
+    ["3 things, number 2 matters", "[Number] [things]. Number [X] is the one that matters."],
+    ["Before you buy X", "Before you buy [paid thing], watch this first."],
+    ["Watch till the end", "Watch what happens when [specific moment] arrives."],
+    ["If you are a X, listen", "If you are a [person], [problem] is costing you [result]."],
+    ["The free way", "This free [thing] does what [paid thing] charges for."],
+    ["My biggest mistake", "My biggest mistake was [mistake]. Here is what I do now."]
+  ];
+  var fgrid = $("formula-grid");
+  FORMULAS.forEach(function (f, i) {
+    var d = document.createElement("div");
+    d.className = "formula";
+    d.innerHTML = "<h3>" + (i + 1) + ". " + esc(f[0]) + "</h3><p>" + esc(f[1]) + "</p>";
+    fgrid.appendChild(d);
+  });
+
+  /* ---------- Safe zones ---------- */
+  var PLATFORMS = [
+    { id: "tiktok", name: "TikTok", safe: [62, 70], snap: 66,
+      zones: [
+        { label: "Tabs", top: 0, left: 0, width: 100, height: 10 },
+        { label: "Buttons", top: 42, left: 85, width: 15, height: 38 },
+        { label: "Description", top: 75, left: 0, width: 85, height: 25 }
+      ],
+      note: "TikTok keeps the bottom quarter for your description and the right edge for action buttons. Captions at 62% to 70% clear both." },
+    { id: "reels", name: "Reels", safe: [60, 68], snap: 64,
+      zones: [
+        { label: "Header", top: 0, left: 0, width: 100, height: 9 },
+        { label: "Buttons", top: 45, left: 85, width: 15, height: 30 },
+        { label: "Caption + audio", top: 70, left: 0, width: 85, height: 30 }
+      ],
+      note: "Reels has the tallest bottom block, caption plus audio label. Design for Reels at 60% to 68% and the other apps clear too." },
+    { id: "shorts", name: "Shorts", safe: [62, 70], snap: 66,
+      zones: [
+        { label: "Search", top: 0, left: 0, width: 100, height: 9 },
+        { label: "Buttons", top: 48, left: 86, width: 14, height: 32 },
+        { label: "Title + channel", top: 78, left: 0, width: 86, height: 22 }
+      ],
+      note: "Shorts keeps the title and channel row at the bottom. Captions at 62% to 70% stay above it." },
+    { id: "everywhere", name: "Everywhere", safe: [62, 68], snap: 65,
+      zones: [
+        { label: "Top bars", top: 0, left: 0, width: 100, height: 10 },
+        { label: "Buttons", top: 42, left: 85, width: 15, height: 38 },
+        { label: "Bottom blocks", top: 70, left: 0, width: 85, height: 30 }
+      ],
+      note: "One video posted everywhere: 65% height and 68% width is the safe middle that clears TikTok, Reels and Shorts at once." }
+  ];
+  var platform = PLATFORMS[3];
+  var zoneChips = $("zone-chips");
+  PLATFORMS.forEach(function (p) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = p.name;
+    b.setAttribute("aria-pressed", p === platform ? "true" : "false");
+    b.addEventListener("click", function () {
+      platform = p;
+      zoneChips.querySelectorAll(".chip").forEach(function (x) {
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      renderZones();
+    });
+    zoneChips.appendChild(b);
+  });
+  function renderZones() {
+    var layer = $("zone-layer");
+    layer.innerHTML = platform.zones.map(function (z) {
+      var cls = z.width <= 20 ? "zone zone-side" : (z.top === 0 ? "zone zone-top" : "zone");
+      return '<div class="' + cls + '" style="top:' + z.top + "%;left:" + z.left + "%;width:" +
+        z.width + "%;height:" + z.height + '%"><span>' + esc(z.label) + "</span></div>";
+    }).join("");
+    var h = +$("zone-height").value;
+    $("zone-caption").style.top = h + "%";
+    $("zone-height-out").textContent = h + "%";
+    var ok = h >= platform.safe[0] && h <= platform.safe[1];
+    var status = $("zone-status");
+    status.className = "zone-status " + (ok ? "ok" : "bad");
+    status.textContent = ok
+      ? "Safe on " + platform.name + " at " + h + "%."
+      : "Danger on " + platform.name + " at " + h + "%. Safe is " + platform.safe[0] + "% to " + platform.safe[1] + "%.";
+    $("zone-note").textContent = platform.note;
+  }
+  $("zone-height").addEventListener("input", renderZones);
+  $("zone-snap").addEventListener("click", function () {
+    $("zone-height").value = platform.snap;
+    renderZones();
+  });
+  renderZones();
+
+  /* ---------- Checklist ---------- */
+  var CHECKS = [
+    "Hook lands in the first 3 seconds, spoken and on screen.",
+    "Every caption line is 2 to 5 words, never a full paragraph.",
+    "Names, numbers and prices are spelled right. Read them once out loud.",
+    "Captions sit in the safe zone for TikTok, Reels and Shorts.",
+    "One word highlights at a time, in sync with the voice.",
+    "Text is big enough to read on a phone at arm length, muted.",
+    "No watermark, no app logo, nothing covering the speaker face.",
+    "Exported video checked once with sound off, start to finish."
+  ];
+  var list = $("check-list");
+  CHECKS.forEach(function (text, i) {
+    var li = document.createElement("li");
+    li.innerHTML = '<label><input type="checkbox" id="check-' + i + '"><span>' + esc(text) + "</span></label>";
+    list.appendChild(li);
+    li.querySelector("input").addEventListener("change", updateChecks);
+  });
+  function updateChecks() {
+    var boxes = list.querySelectorAll("input");
+    var done = 0;
+    boxes.forEach(function (b) {
+      b.closest("li").className = b.checked ? "done" : "";
+      if (b.checked) done++;
+    });
+    $("check-bar").style.width = Math.round(done / boxes.length * 100) + "%";
+    $("check-status").textContent = done === boxes.length
+      ? "All " + boxes.length + " done. Post it."
+      : done + " of " + boxes.length + " done.";
+  }
+  updateChecks();
+  $("copy-checklist").addEventListener("click", function () {
+    copyText("60-second caption checklist\n" +
+      CHECKS.map(function (c) { return "[ ] " + c; }).join("\n") +
+      "\n\nFree caption kit: " + KIT_URL, this);
+  });
+  $("reset-checklist").addEventListener("click", function () {
+    list.querySelectorAll("input").forEach(function (b) { b.checked = false; });
+    updateChecks();
+  });
+
+  /* ---------- Share ---------- */
+  $("copy-kit").addEventListener("click", function () { copyText(KIT_URL, this); });
+  $("copy-kit-top").addEventListener("click", function () { copyText(KIT_URL, this); });
+  $("share-kit").addEventListener("click", function () {
+    if (navigator.share) {
+      navigator.share({ title: "Free Caption Kit for Creators",
+        text: "Free caption styles, hooks and safe zones. No account.",
+        url: KIT_URL }).catch(function () {});
+    } else {
+      copyText(KIT_URL, this);
+    }
+  });
+
+  selectRecipe(RECIPES[0], false);
+})();
+</script>
+</body>
+</html>
