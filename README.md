@@ -1,12 +1,24 @@
-# SubTools Caption Kit
+# Caption Kit Skill for Creators
 
-A free, interactive caption kit for creators. Try caption styles live on a phone preview, download the preset, build your hook, and check the safe zone before you post.
+A free agent Skill plus interactive kit that gives any AI assistant a caption coach brain: 8 caption style recipes with exact colors and sizes, 5 hook angles, safe zone rules for TikTok, Reels and Shorts, ASS and CSS export templates, and a 60 second pre-post checklist.
 
 **Live demo:** https://subtools.me/kit
 
 **Make the actual captions, free:** https://subtools.me
 
-No account. No watermark. Everything in this kit runs in your browser, and the caption maker it links to processes your video on your own device. Nothing is uploaded.
+No account. No watermark. The caption maker processes your video on your own device. Nothing is uploaded.
+
+## Install the Skill
+
+Option 1, permanent skill: copy [SKILL.md](SKILL.md) into your agent skills folder (for example `~/.claude/skills/caption-kit/SKILL.md`, or your agent equivalent). It triggers automatically when you ask about captions, subtitles, hooks, caption styles, or safe zones.
+
+Option 2, one paste: open [prompts/copy-for-claude.md](prompts/copy-for-claude.md), copy the prompt, fill in your video details, and paste it into Claude or ChatGPT. You get a full caption plan for that video.
+
+Then ask things like: "Caption plan for a 30 second money tip for TikTok" or "Which caption style fits a calm podcast clip, and where do I place it for Reels?"
+
+## The interactive kit
+
+Prefer clicking to prompting? The same recipes live in a free web page. Try caption styles live on a phone preview, download the preset, build your hook, and check the safe zone before you post: https://subtools.me/kit
 
 ## What is inside
 
